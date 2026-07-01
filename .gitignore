@@ -1,0 +1,36 @@
+# Runtime data
+.env
+.env.local
+.env.*.local
+data/
+logs/
+*.log
+
+# Langflow / vector DB local state
+langflow.db
+langflow.db-*
+.langchain.db
+.langchain.db-*
+chroma_db/
+chromadb/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / frontend cache
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Private documents and screenshots
+private_docs/
+private_screenshots/

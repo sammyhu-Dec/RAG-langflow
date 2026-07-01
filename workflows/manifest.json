@@ -1,0 +1,15 @@
+{
+  "flows": [
+    {
+      "name": "Vector Store RAG new",
+      "file": "workflows/vector-store-rag-new.json",
+      "updated_at": "2026-07-01 05:56:54.048153"
+    },
+    {
+      "name": "Vector Store RAG (2)",
+      "file": "workflows/vector-store-rag-2.json",
+      "updated_at": "2026-07-01 05:56:44.146994"
+    }
+  ],
+  "notes": "Flow files use a compact Langflow-compatible export shape. Runtime data, original database, vectors, and private documents are intentionally excluded."
+}

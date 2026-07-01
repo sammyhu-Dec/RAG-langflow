@@ -1,0 +1,40 @@
+services:
+  langflow:
+    image: langflowai/langflow:${LANGFLOW_IMAGE_TAG:-latest}
+    container_name: rag-langflow
+    restart: unless-stopped
+    ports:
+      - "${LANGFLOW_HOST_PORT:-7861}:7860"
+    env_file:
+      - .env
+    environment:
+      LANGFLOW_HOST: 0.0.0.0
+      LANGFLOW_PORT: 7860
+      LANGFLOW_DATABASE_URL: sqlite:////app/langflow/langflow.db
+      LANGFLOW_CONFIG_DIR: /app/langflow
+      LANGFLOW_AUTO_LOGIN: ${LANGFLOW_AUTO_LOGIN:-true}
+      LANGFLOW_LOG_LEVEL: ${LANGFLOW_LOG_LEVEL:-info}
+      LANGFLOW_OPEN_BROWSER: ${LANGFLOW_OPEN_BROWSER:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/langflow:/app/langflow
+      - ./workflows:/app/workflows:ro
+      - ./examples:/app/examples:ro
+
+  # Optional: run Ollama in Docker instead of using an existing host Ollama service.
+  # Start it with: docker compose --profile ollama up -d
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-langflow-ollama
+    profiles:
+      - ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:
