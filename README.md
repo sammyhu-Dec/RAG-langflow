@@ -37,6 +37,20 @@ RAG-langflow/
     └── validate_project.py
 ```
 
+## 项目截图
+
+### Flow 列表
+
+![Flow 列表](docs/screenshots/flow-list.png)
+
+### RAG 工作流画布
+
+![RAG 工作流画布](docs/screenshots/rag-canvas.png)
+
+### Playground 问答演示
+
+![Playground 问答演示](docs/screenshots/playground.png)
+
 ## 快速启动
 
 ### 1. 克隆仓库

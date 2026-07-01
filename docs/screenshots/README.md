@@ -1,11 +1,11 @@
 # Screenshots
 
-此目录用于存放项目截图。
+本目录存放 RAG-Langflow 项目展示截图。
 
-当前仓库没有直接提交业务截图，原因是截图中可能包含真实业务问答、公司名或内部制度内容。建议公开仓库只放脱敏截图，例如：
+| 文件 | 说明 |
+| --- | --- |
+| `flow-list.png` | Langflow 项目中的 Flow 列表，展示 RAG、Document Q&A、Agent 等流程。 |
+| `rag-canvas.png` | RAG 工作流画布，展示 File、Split Text、Ollama Embeddings、Chroma DB、Prompt、Ollama、Chat Output 等节点连接。 |
+| `playground.png` | Playground 问答演示，展示用户提问后基于知识库生成回答。 |
 
-- Flow 列表页
-- RAG 画布结构页
-- 使用示例文档的 Playground 问答页
-
-如果后续要补充截图，请先确认图片中没有公司名、真实员工制度、客户信息、API Key 或内部路径。
+截图仅用于说明项目功能。公开仓库中的文档、Flow 和示例内容已经使用脱敏版本，运行时建议配合 `examples/sample_employee_handbook.md` 进行复现。
